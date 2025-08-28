@@ -1,0 +1,117 @@
+# Candidate Screening Agent API Examples
+# Use with REST Client extension in VS Code or similar tools
+
+### Health Check
+GET http://localhost:3000/
+Accept: application/json
+
+### API Documentation
+GET http://localhost:3000/api/docs
+Accept: application/json
+
+### Get Available Agents
+GET http://localhost:3000/api/screening/agents
+Accept: application/json
+
+### Screen Candidate with Text Input
+POST http://localhost:3000/api/screening/screen-text
+Content-Type: application/json
+
+{
+  "resumeText": "John Doe - Senior Software Engineer\n\nExperience:\n• 5+ years developing web applications using React, Node.js, and Python\n• Led a team of 4 developers on multiple successful projects\n• Expert in JavaScript, TypeScript, HTML, CSS\n• Experience with AWS, Docker, and CI/CD pipelines\n• Strong problem-solving and communication skills\n\nEducation:\n• Bachelor of Science in Computer Science, University of Technology\n• Certified AWS Solutions Architect\n\nProjects:\n• Built scalable e-commerce platform serving 100k+ users\n• Implemented microservices architecture reducing load times by 40%\n• Led migration from monolith to containerized services",
+  "jobTitle": "Senior Full-Stack Developer",
+  "jobRequirements": "5+ years experience with React and Node.js, team leadership experience, AWS knowledge, strong communication skills, experience with scalable systems",
+  "agentType": "comprehensive",
+  "candidateName": "John Doe",
+  "candidateEmail": "john.doe@email.com"
+}
+
+### Generate Interview Questions
+POST http://localhost:3000/api/screening/interview-questions
+Content-Type: application/json
+
+{
+  "candidateProfile": "Senior developer with 5+ years React/Node.js experience, team leadership background, AWS certified",
+  "jobRole": "Senior Full-Stack Developer",
+  "questionType": "mixed",
+  "experienceLevel": "senior",
+  "numberOfQuestions": 6
+}
+
+### Compare Multiple Candidates
+POST http://localhost:3000/api/screening/compare
+Content-Type: application/json
+
+{
+  "candidates": [
+    {
+      "name": "John Doe",
+      "resumeText": "Senior Software Engineer with 5+ years React/Node.js experience...",
+      "email": "john@example.com"
+    },
+    {
+      "name": "Jane Smith", 
+      "resumeText": "Full-Stack Developer with 3 years experience in Vue.js and Python...",
+      "email": "jane@example.com"
+    },
+    {
+      "name": "Mike Johnson",
+      "resumeText": "Frontend Developer with 7 years experience in React and Angular...", 
+      "email": "mike@example.com"
+    }
+  ],
+  "jobTitle": "Senior Frontend Developer",
+  "jobRequirements": "5+ years frontend experience, React expertise, team collaboration",
+  "jobPriorities": {
+    "technical": 0.5,
+    "behavioral": 0.3,
+    "experience": 0.2
+  }
+}
+
+### Screen with Technical Focus
+POST http://localhost:3000/api/screening/screen-text
+Content-Type: application/json
+
+{
+  "resumeText": "Data Scientist with PhD in Statistics\n\nExperience:\n• 4 years in machine learning and data analysis\n• Proficient in Python, R, SQL, TensorFlow, PyTorch\n• Built recommendation systems handling 1M+ daily users\n• Published 5 research papers in top-tier journals\n• Experience with big data tools: Spark, Hadoop, Kafka\n\nSkills:\n• Machine Learning, Deep Learning, NLP\n• Statistical Analysis, A/B Testing\n• Data Visualization (Tableau, D3.js)\n• Cloud Platforms (AWS, GCP)",
+  "jobTitle": "Senior Data Scientist",
+  "jobRequirements": "PhD in quantitative field, 3+ years ML experience, Python/R proficiency, experience with production ML systems",
+  "agentType": "technicalScreening",
+  "candidateName": "Dr. Sarah Wilson"
+}
+
+### Screen with Behavioral Focus  
+POST http://localhost:3000/api/screening/screen-text
+Content-Type: application/json
+
+{
+  "resumeText": "Product Manager with 6 years experience\n\nExperience:\n• Led cross-functional teams of 8-12 members\n• Managed product roadmaps for $10M+ revenue products\n• Coordinated with engineering, design, and marketing teams\n• Launched 15+ successful product features\n• Strong stakeholder management and communication skills\n\nAchievements:\n• Increased user engagement by 35% through data-driven decisions\n• Successfully managed remote teams across 3 time zones\n• Reduced time-to-market by 25% through process improvements",
+  "jobTitle": "Senior Product Manager",
+  "jobRequirements": "5+ years product management, team leadership, stakeholder management, analytical thinking",
+  "agentType": "behavioralAssessment",
+  "candidateName": "Alex Chen"
+}
+
+### Streaming Example (Server-Sent Events)
+# Note: This won't work directly in HTTP files, use JavaScript/curl instead
+POST http://localhost:3000/api/streaming/screen-text-stream
+Content-Type: application/json
+
+{
+  "resumeText": "Frontend Developer with 3 years React experience...",
+  "jobTitle": "React Developer", 
+  "jobRequirements": "React, JavaScript, responsive design",
+  "agentType": "comprehensive"
+}
+
+### Resume Analysis Agent
+POST http://localhost:3000/api/screening/screen-text
+Content-Type: application/json
+
+{
+  "resumeText": "Marketing Manager with MBA\n\nExperience:\n• 4 years digital marketing experience\n• Managed $500K annual advertising budget\n• Led campaigns generating 200% ROI\n• Experience with Google Ads, Facebook Ads, SEO/SEM\n• Team management of 3 direct reports\n\nEducation:\n• MBA in Marketing, Business School\n• Google Analytics & AdWords Certified",
+  "jobTitle": "Digital Marketing Manager",
+  "jobRequirements": "3+ years digital marketing, PPC experience, team management, analytics tools",
+  "agentType": "resumeAnalysis"
+}
